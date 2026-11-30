@@ -1,0 +1,77 @@
+<script lang="ts">
+  import EasterEgg from '$lib/components/EasterEgg.svelte';
+  import Image from '$lib/components/Image.svelte';
+  import Alert from '$lib/components/Alert.svelte';
+  import ExternalLink from '$lib/components/ExternalLink.svelte';
+
+  import {asset} from '$app/paths'
+</script>
+
+I recently came across a post on <ExternalLink href="https://news.ycombinator.com/item?id=50695539">Hacker News</ExternalLink> called _Sudoku's Hidden Rule_.
+It discusses Sudoku solving strategies that occur when you assume a puzzle has a single, valid solution. <EasterEgg egg="Go read it!">In short</EasterEgg>, it states that you can eliminate candidates that would lead to a puzzle with multiple answers.
+
+I agree with everything stated in the post, but I thought it would be interesting to provide examples of what goes wrong when you apply these strategies to a puzzle that *does not* have a single unique answer.
+And how you still must be careful when the Sudoku is part of a multi-step puzzle as is more common in puzzle hunts.
+
+
+### Sudoku example
+This example is taken from <ExternalLink href="https://sudokutheory.com/wiki/index.php?title=Uniqueness#Computer-Generated_Sudoku_Puzzles">Sudoku Theory</ExternalLink>, which discusses the consequences of applying strategies that assume uniqueness on puzzles that have multiple solutions.
+Consider the following Sudoku:
+
+<Image src="https://sudokutheory.com/wiki/images/thumb/0/0d/Classic_Sudoku_17.png/600px-Classic_Sudoku_17.png" alt="Sudoku example" caption="Credit: Sam Cappleman-Lynes through https://sudokutheory.com"/>
+
+Looking at the green squares, we must conclude that R7C2 must be a _3_, to avoid a _1/2_ ambiguity in the green squares.
+But looking only at the red squares, we must conclude that R7C2 must be a _1_, to avoid a _2/3_ ambiguity in the red squares.
+
+Panic! The order in which you apply the strategies changes the solution, even though each order leads to a single unique solution!
+
+This problem is not unique to Sudoku.
+In <ExternalLink href="https://en.wikipedia.org/wiki/Slitherlink">Slitherlink</ExternalLink>, the goal is to create one closed loop where each square touches as many line pieces as the number inside it says.
+
+Take a <EasterEgg egg="That's right, homework!">close look at the following puzzle</EasterEgg> and see if you can find a similar situation as in the Sudoku.
+<Image src="{asset('/images/puzzle-uniqueness/slitherlink.png')}" alt="Slitherlink" caption="Can you spot the various 'unique' solutions?"/>
+
+Fortunately these problems disappear when we are 100% certain that a given puzzle has a single unique solution.
+
+Are we, always?
+
+## Puzzle hunts
+
+Puzzle Hunts are events that usually contain multiple puzzles which each solve to an "answer", usually a word or phrase.
+Often the rules of the puzzle are not explicitly stated, as figuring out what to do is the puzzle.
+It is common to use familiar puzzle elements such as Sudoku, but there is usually an additional "layer" that plays off it.
+
+In these types of puzzles, it is common for the familiar element to *not* have a unique solution on its own, instead having to use information from the additional layer.
+This forces the player to understand the additional layer, and avoids them simply throwing the puzzle into a solver tool.
+
+Here is an example from a puzzle hunt I made a while back for a company in The Netherlands.
+It looks like a normal Sudoku, but when solving you get stuck, and realise there are multiple possible solutions.
+Looking at the highlighted row and column (and their color), you can see they are not just random numbers.
+Indeed they could be coordinates in The Netherlands, and assuming that it starts with 52° N and 4.3° E does lead to a unique solution!
+
+<div class="flex flex-col md:flex-row md:space-x-4">
+  <Image src="{asset('/images/puzzle-uniqueness/sudoku-coordinates.png')}" alt="Coordinate Sudoku" caption="An innocent looking Sudoku..."/>
+  <Image src="{asset('/images/puzzle-uniqueness/sudoku-coordinates-partial.png')}" alt="Coordinate Sudoku Partial" caption="That appears to have multiple solutions..."/>
+  <Image src="{asset('/images/puzzle-uniqueness/sudoku-coordinates-solved.png')}" alt="Coordinate Sudoku Solved" caption="Until you realise the colored lines describe a coordinate."/>
+</div>
+
+This coordinate refers to a place where the players needed to dig to find the hidden treasure (which has since been removed).
+
+Strong solvers such as the one on <ExternalLink href="https://www.sudokuwiki.org/sudoku.htm?bd=703206508050000070809000306300405001000000000400107003907000602080000010104902705">SudokuWiki</ExternalLink> <EasterEgg egg="Erroneous is a bit harsh as the user can enable or disable what strategies they want it to use. Still these strategies are on by default.">erroneously</EasterEgg> apply strategies that assume a unique solution.
+Thus they find a different solution, making the coordinate layer of the <EasterEgg egg="Or very wet">puzzle unsolvable</EasterEgg>.
+
+<Alert type="info">
+  If you are interested in Puzzle Hunts, I highly recommend you check out <ExternalLink href="https://puzzledpint.org/">Puzzled Pint</ExternalLink>.
+  They release a series of puzzles every month that is perfect for beginners.
+  It uses a mix of language and logic and contains puzzles that are usually a slight twist on the standard puzzles that you know.
+</Alert>
+
+## Conclusion
+
+While assuming a puzzle has a unique solution can work on an isolated problem set by a constructor you trust, you might be missing out on a hidden layer.
+
+Is this a big deal? No. But I found another excuse to talk about puzzles, here we are!
+
+May your <EasterEgg egg="As usual, my December is completely overbooked with Christmas Puzzles, Advent of Codes and what have you. I am not complaining, but I wouldn't say 'no' to a summer event either :)">December be filled with puzzles </EasterEgg>!
+
+Isha

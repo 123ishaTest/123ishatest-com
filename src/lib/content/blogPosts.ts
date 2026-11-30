@@ -1,6 +1,16 @@
 import type { BlogPost } from '$lib/model/BlogPost';
 import { asset } from '$app/paths';
 
+export const puzzleUniqueness: BlogPost = {
+  id: 'puzzle-uniqueness',
+  title: 'Puzzle Uniqueness',
+  description: 'What happens when you assume that a puzzle has a single, unique solution.',
+  date: '01/12/2026',
+  image: asset('/images/dordthuis/Boekhoek.jpg'),
+  tags: ['puzzles'],
+  path: '/(app)/blog/(posts)/puzzle-uniqueness',
+};
+
 export const dordthuis: BlogPost = {
   id: 'dordthuis',
   title: 'Dordthuis',
@@ -76,4 +86,11 @@ export const foolsball: BlogPost = {
   path: '/(app)/blog/(posts)/foolsball',
 };
 
-export const blogPosts: BlogPost[] = [dordthuis, cannonball, flaggalicious, dataDrivenSystems, beatBox];
+export const blogPosts: BlogPost[] = [
+  puzzleUniqueness,
+  dordthuis,
+  cannonball,
+  flaggalicious,
+  dataDrivenSystems,
+  beatBox,
+];
