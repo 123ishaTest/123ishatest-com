@@ -72,7 +72,7 @@ Thus they find a different solution, making the coordinate layer of the <EasterE
 
 While assuming a puzzle has a unique solution can work on an isolated problem set by a constructor you trust, you might be missing out on a hidden layer.
 
-Is this a big deal? No. But I found another excuse to talk about puzzles, here we are!
+Is this a big deal? No. But I found another excuse to talk about puzzles, so here we are!
 
 May your <EasterEgg egg="As usual, my December is completely overbooked with Christmas Puzzles, Advent of Codes and what have you. I am not complaining, but I wouldn't say 'no' to a summer event either :)">December be filled with puzzles </EasterEgg>!
 
