@@ -13,6 +13,6 @@
 <figure class="flex flex-col items-center">
   <img {src} {alt} />
   {#if caption}
-    <figcaption class="text-white italic">{caption}</figcaption>
+    <figcaption class="text-center text-white italic">{caption}</figcaption>
   {/if}
 </figure>

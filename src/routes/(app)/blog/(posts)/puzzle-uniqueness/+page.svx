@@ -18,7 +18,9 @@ And how you still must be careful when the Sudoku is part of a multi-step puzzle
 This example is taken from <ExternalLink href="https://sudokutheory.com/wiki/index.php?title=Uniqueness#Computer-Generated_Sudoku_Puzzles">Sudoku Theory</ExternalLink>, which discusses the consequences of applying strategies that assume uniqueness on puzzles that have multiple solutions.
 Consider the following Sudoku:
 
-<Image src="https://sudokutheory.com/wiki/images/thumb/0/0d/Classic_Sudoku_17.png/600px-Classic_Sudoku_17.png" alt="Sudoku example" caption="Credit: Sam Cappleman-Lynes through https://sudokutheory.com"/>
+<div class="md:px-32">
+  <Image src="https://sudokutheory.com/wiki/images/thumb/0/0d/Classic_Sudoku_17.png/600px-Classic_Sudoku_17.png" alt="Sudoku example" caption="Credit: Sam Cappleman-Lynes through https://sudokutheory.com"/>
+</div>
 
 Looking at the green squares, we must conclude that R7C2 must be a _3_, to avoid a _1/2_ ambiguity in the green squares.
 But looking only at the red squares, we must conclude that R7C2 must be a _1_, to avoid a _2/3_ ambiguity in the red squares.
